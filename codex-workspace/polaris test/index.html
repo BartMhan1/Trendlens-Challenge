@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="shopify-api-key" content="polaris-preview" />
+    <title>TrendLens - Polaris Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.shopify.com/shopifycloud/polaris.js"></script>
+  </head>
+  <body>
+    <main class="admin-preview" aria-label="Shopify embedded app preview">
+      <header class="admin-topbar">
+        <div class="shopify-mark" aria-label="Shopify Admin">S</div>
+        <div class="search-placeholder">Search</div>
+        <button class="topbar-icon" aria-label="Notifications">&#9675;</button>
+        <div class="merchant-avatar" aria-label="Merchant account">BM</div>
+      </header>
+
+      <aside class="admin-sidebar" aria-label="Shopify Admin navigation preview">
+        <p class="sidebar-label">Shopify Admin</p>
+        <nav class="admin-nav">
+          <button type="button">Home</button>
+          <button type="button">Orders</button>
+          <button type="button">Products</button>
+          <button type="button">Customers</button>
+          <button type="button">Analytics</button>
+        </nav>
+        <div class="nav-divider"></div>
+        <p class="sidebar-label">Apps</p>
+        <button class="app-nav active" type="button" data-page="Today">
+          <span class="app-logo">TL</span>
+          TrendLens
+        </button>
+      </aside>
+
+      <section class="app-window" aria-label="TrendLens embedded app">
+        <div class="app-window-bar">
+          <div>
+            <span class="eyebrow">Embedded app preview</span>
+            <strong>TrendLens</strong>
+          </div>
+          <span class="frame-note">Shopify supplies the outer frame</span>
+        </div>
+
+        <div class="polaris-content">
+          <s-page heading="Today">
+            <s-button slot="primary-action" variant="primary" id="analyse-button" icon="search">
+              Analyse a product
+            </s-button>
+
+            <s-section heading="Your next product decision">
+              <s-banner tone="info">
+                <strong>One product needs your attention.</strong>
+                Its social interest increased over the last 24 hours while competition remains moderate.
+              </s-banner>
+              <div class="section-copy">
+                TrendLens turns the market signals you already watch into one evidence-backed next step.
+              </div>
+              <s-stack direction="inline" gap="base">
+                <s-button variant="primary" id="review-button">Review product</s-button>
+                <s-button variant="secondary" id="open-radar-button">Open Radar</s-button>
+              </s-stack>
+            </s-section>
+
+            <div class="insight-grid" aria-label="TrendLens dashboard summaries">
+              <s-section heading="Tracked products">
+                <div class="metric-row">
+                  <span class="metric-value">12</span>
+                  <s-badge tone="success">2 rising</s-badge>
+                </div>
+                <p>Products you asked TrendLens to keep watching.</p>
+                <s-button variant="tertiary" id="products-button">View products</s-button>
+              </s-section>
+
+              <s-section heading="Market movement">
+                <div class="metric-row">
+                  <span class="metric-value">4</span>
+                  <s-badge tone="warning">Areas changing</s-badge>
+                </div>
+                <p>Categories with notable momentum or crowding changes.</p>
+                <s-button variant="tertiary" id="markets-button">Explore markets</s-button>
+              </s-section>
+
+              <s-section heading="Store actions">
+                <div class="metric-row">
+                  <span class="metric-value">1</span>
+                  <s-badge>Draft to review</s-badge>
+                </div>
+                <p>A prepared product is waiting for its Shopify draft.</p>
+                <s-button variant="tertiary" id="draft-button">Review draft</s-button>
+              </s-section>
+            </div>
+
+            <s-section heading="Recent signals">
+              <div class="signal-list">
+                <button class="signal-row" type="button" data-signal="Portable blender interest is rising across short-form video.">
+                  <span class="signal-dot up"></span>
+                  <span><strong>Portable blender</strong><small>Social attention is rising</small></span>
+                  <s-badge tone="success">Rising</s-badge>
+                </button>
+                <button class="signal-row" type="button" data-signal="Pet grooming is becoming more crowded in the United States.">
+                  <span class="signal-dot warn"></span>
+                  <span><strong>Pet grooming</strong><small>Competition increased this week</small></span>
+                  <s-badge tone="warning">Crowding</s-badge>
+                </button>
+                <button class="signal-row" type="button" data-signal="Your portable light draft is ready for a final supplier review.">
+                  <span class="signal-dot neutral"></span>
+                  <span><strong>Portable light</strong><small>Supplier review is ready</small></span>
+                  <s-badge>Action ready</s-badge>
+                </button>
+              </div>
+            </s-section>
+          </s-page>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="insight-dialog" class="insight-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">&times;</button>
+        <p class="eyebrow">TrendLens insight</p>
+        <h2 id="dialog-title">Product analysis</h2>
+        <p id="dialog-body">TrendLens has collected signals for this product.</p>
+        <div class="dialog-actions">
+          <s-button variant="secondary" value="cancel">Close</s-button>
+          <s-button variant="primary" value="confirm">Continue</s-button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
