@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendLens — Today</title>
+  <!-- Font & base styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* DESKTOP MOCKUP FRAME — 16:9 */
+    .desktop {
+      max-width: 1440px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #f7f5f2;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.20);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ----- TOP NAV (black) ----- */
+    .topnav {
+      background: #0b0b0b;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      flex-shrink: 0;
+      gap: 24px;
+    }
+    .topnav .logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .topnav .logo span {
+      color: #f97316;
+    }
+    .topnav .nav-links {
+      display: flex;
+      gap: 28px;
+      color: #b0b0b0;
+      font-size: 13px;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+    .topnav .nav-links a {
+      color: #b0b0b0;
+      text-decoration: none;
+    }
+    .topnav .nav-links a.active {
+      color: #fff;
+    }
+    .topnav .right-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topnav .right-actions .avatar {
+      width: 28px;
+      height: 28px;
+      background: #2a2a2a;
+      border-radius: 6px;
+    }
+    .topnav .right-actions .badge {
+      background: #f97316;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ----- MAIN LAYOUT (flex row) ----- */
+    .main-layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* LEFT SIDEBAR (light gray) */
+    .left-sidebar {
+      width: 200px;
+      background: #e9e7e4;
+      padding: 20px 12px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .left-sidebar .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d2a24;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background 0.1s;
+    }
+    .left-sidebar .nav-item.active {
+      background: #d6d2cc;
+    }
+    .left-sidebar .nav-item .icon {
+      width: 18px;
+      height: 18px;
+      background: #b0aaa0;
+      border-radius: 4px;
+    }
+    .left-sidebar .nav-item.active .icon {
+      background: #f97316;
+    }
+    .left-sidebar .nav-divider {
+      border-top: 1px solid #d0cac2;
+      margin: 4px 0;
+    }
+    .left-sidebar .bottom-nav {
+      margin-top: auto;
+    }
+
+    /* CENTER WORKSPACE (white/off-white) */
+    .workspace {
+      flex: 1;
+      background: #fcfbf9;
+      padding: 24px 28px 16px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ----- CENTER CONTENT ----- */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .page-header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1612;
+      letter-spacing: -0.3px;
+    }
+    .page-header .sub {
+      font-size: 13px;
+      color: #5e5a54;
+      margin-top: 4px;
+    }
+    .onboarding-card {
+      background: #f1efe9;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d2a24;
+    }
+    .onboarding-card .progress {
+      background: #fff;
+      border-radius: 40px;
+      height: 6px;
+      width: 140px;
+      position: relative;
+    }
+    .onboarding-card .progress .fill {
+      width: 80%;
+      height: 6px;
+      background: #f97316;
+      border-radius: 40px;
+    }
+
+    /* 3 product cards grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      border: 1px solid #eae6e0;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card .img-wrap {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #f0ede8;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #4b463e;
+      font-weight: 500;
+    }
+    .product-card .product-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #1f1b16;
+    }
+    .product-card .signal {
+      display: inline-block;
+      background: #e8f4f2;
+      color: #0f6e5c;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin: 6px 0 4px;
+      align-self: flex-start;
+    }
+    .product-card .reason {
+      font-size: 12px;
+      color: #5e5a54;
+      margin: 4px 0 12px;
+      line-height: 1.4;
+    }
+    .product-card .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .product-card .actions button {
+      flex: 1;
+      border: none;
+      background: #f2f0ed;
+      padding: 6px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2d2a24;
+      cursor: default;
+    }
+    .product-card .actions button.primary {
+      background: #f97316;
+      color: #fff;
+    }
+
+    /* bottom row: 2 cards + market pulse */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr;
+      gap: 16px;
+      margin-top: 4px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid #eae6e0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .info-card h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5e5a54;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+    .info-card .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+    .info-card .item .check {
+      color: #0f6e5c;
+      font-weight: 700;
+    }
+    .info-card .item .cross {
+      color: #b0aaa0;
+    }
+    .market-pulse .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .market-pulse .bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .market-pulse .bar .line {
+      height: 6px;
+      background: #eae6e0;
+      border-radius: 12px;
+      flex: 1;
+    }
+    .market-pulse .bar .line .fill {
+      height: 6px;
+      background: #f97316;
+      border-radius: 12px;
+    }
+    .market-pulse .bar .line .fill.teal {
+      background: #0f6e5c;
+    }
+
+    /* bottom action bar */
+    .action-bar {
+      background: #fff;
+      border: 1px solid #eae6e0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .action-bar span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d2a24;
+    }
+    .action-bar input {
+      flex: 1;
+      border: none;
+      background: #f5f3ef;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .action-bar button {
+      background: #f97316;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: default;
+    }
+
+    /* BLACK DIVIDER + AI PANEL */
+    .ai-panel {
+      width: 300px;
+      background: #fcfbf9;
+      border-left: 2px solid #0b0b0b;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 20px 16px 16px;
+    }
+    .ai-panel .panel-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #1a1612;
+      margin-bottom: 16px;
+    }
+    .ai-message {
+      background: #f2f0ed;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .ai-message.user {
+      background: #e9e7e4;
+      align-self: flex-end;
+    }
+    .ai-message .sender {
+      font-weight: 600;
+      font-size: 12px;
+      color: #4b463e;
+      margin-bottom: 2px;
+    }
+    .ai-panel .rec-card {
+      background: #f1efe9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 8px 0 16px;
+      border-left: 4px solid #f97316;
+    }
+    .ai-panel .rec-card .title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .ai-panel .rec-card .desc {
+      font-size: 12px;
+      color: #4b463e;
+    }
+    .ai-panel .chat-input {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      background: #f2f0ed;
+      border-radius: 30px;
+      padding: 4px 6px 4px 14px;
+      align-items: center;
+    }
+    .ai-panel .chat-input input {
+      border: none;
+      background: transparent;
+      flex: 1;
+      font-size: 13px;
+      padding: 8px 0;
+      outline: none;
+    }
+    .ai-panel .chat-input button {
+      background: #0b0b0b;
+      border: none;
+      color: #fff;
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: default;
+    }
+
+    /* helpers */
+    .mt-1 { margin-top: 4px; }
+    .flex { display: flex; }
+    .gap-2 { gap: 8px; }
+
+    /* scroll */
+    .workspace::-webkit-scrollbar { width: 4px; }
+    .workspace::-webkit-scrollbar-thumb { background: #d0cac2; border-radius: 12px; }
+
+    /* tiny product icons */
+    .product-icon { font-size: 32px; }
+  </style>
+</head>
+<body>
+<div class="desktop">
+
+  <!-- TOP NAV -->
+  <div class="topnav">
+    <div class="logo">Trend<span>Lens</span></div>
+    <div class="nav-links">
+      <a href="#" class="active">Today</a>
+      <a href="#">Products</a>
+      <a href="#">Competitors</a>
+      <a href="#">Suppliers</a>
+      <a href="#">Reports</a>
+    </div>
+    <div class="right-actions">
+      <span class="badge">Pro</span>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="left-sidebar">
+      <div class="nav-item active"><span class="icon"></span> Dashboard</div>
+      <div class="nav-item"><span class="icon"></span> Product scout</div>
+      <div class="nav-item"><span class="icon"></span> Market signals</div>
+      <div class="nav-item"><span class="icon"></span> Store fit</div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"><span class="icon"></span> Import</div>
+      <div class="nav-item"><span class="icon"></span> Settings</div>
+      <div class="bottom-nav nav-item"><span class="icon"></span> Help</div>
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+
+      <div class="page-header">
+        <div>
+          <h1>Today’s product decisions</h1>
+          <div class="sub">TrendLens found 3 products worth checking — based on market demand, competitor gaps, and store fit.</div>
+        </div>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="onboarding-card">
+        <span>🔍 Onboarding progress</span>
+        <div class="flex gap-2" style="align-items:center;">
+          <span style="font-size:13px; font-weight:600;">80%</span>
+          <div class="progress"><div class="fill"></div></div>
+          <span style="color:#5e5a54; font-weight:400; font-size:12px;">2 steps left</span>
+        </div>
+      </div>
+
+      <!-- 3 product cards -->
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="img-wrap">💡</div>
+          <div class="product-name">Foldable desk lamp</div>
+          <span class="signal">Signal +18%</span>
+          <div class="reason">Rising trend in home office, low competition.</div>
+          <div class="actions">
+            <button>Analyse</button>
+            <button class="primary">Track</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="img-wrap">🥤</div>
+          <div class="product-name">Portable blender</div>
+          <span class="signal" style="background:#e8f4f2; color:#0f6e5c;">Signal +32%</span>
+          <div class="reason">High demand in health & fitness, supplier stable.</div>
+          <div class="actions">
+            <button>Analyse</button>
+            <button class="primary">Track</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="img-wrap">👜</div>
+          <div class="product-name">Anti-theft sling bag</div>
+          <span class="signal">Signal +12%</span>
+          <div class="reason">Urban travel niche, strong store fit.</div>
+          <div class="actions">
+            <button>Analyse</button>
+            <button class="primary">Track</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom row: Today updates + Import checklist + Market pulse -->
+      <div class="bottom-row">
+        <div class="info-card">
+          <h4>📌 Today updates</h4>
+          <div class="item"><span class="check">✓</span> Store connected</div>
+          <div class="item"><span class="check">✓</span> Decision ready</div>
+          <div class="item"><span class="check">✓</span> Referral credit</div>
+          <div class="item" style="color:#b0aaa0;"><span class="cross">○</span> Supplier review</div>
+        </div>
+        <div class="info-card">
+          <h4>📋 Import checklist</h4>
+          <div class="item"><span class="check">✓</span> Connect store</div>
+          <div class="item"><span class="check">✓</span> Import products</div>
+          <div class="item"><span class="cross">○</span> Analyze competitors</div>
+          <div class="item"><span class="cross">○</span> Set alerts</div>
+        </div>
+        <div class="info-card market-pulse">
+          <h4>📈 Market pulse</h4>
+          <div class="bar-wrap">
+            <div class="bar"><span>Desk lamp</span><div class="line"><div class="fill" style="width:68%;"></div></div></div>
+            <div class="bar"><span>Blender</span><div class="line"><div class="fill teal" style="width:82%;"></div></div></div>
+            <div class="bar"><span>Sling bag</span><div class="line"><div class="fill" style="width:44%;"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom action bar -->
+      <div class="action-bar">
+        <span>🔎 Analyse a product from a link or name</span>
+        <input type="text" placeholder="Paste product URL or name…" value="Portable blender" />
+        <button>Start check</button>
+      </div>
+
+    </div>
+
+    <!-- BLACK DIVIDER + AI PANEL -->
+    <div class="ai-panel">
+      <div class="panel-title">🤖 Lenz AI</div>
+
+      <div class="ai-message user">
+        <div class="sender">You</div>
+        Which product should I review first?
+      </div>
+      <div class="ai-message">
+        <div class="sender">Lenz AI</div>
+        Based on your store and market signals, <strong>Portable Blender</strong> has the highest potential (+32% signal). Low supplier risk and strong seasonality.
+      </div>
+
+      <div class="rec-card">
+        <div class="title">⭐ Recommended path</div>
+        <div class="desc">1. Analyse Portable Blender → 2. Check competitors → 3. Track</div>
+      </div>
+
+      <div style="font-size:12px; color:#5e5a54; margin-bottom:12px;">TrendLens also suggests: Foldable desk lamp (rising trend).</div>
+
+      <div class="chat-input">
+        <input type="text" placeholder="Ask Lenz AI…" value="Compare all three" />
+        <button>Send</button>
+      </div>
+    </div>
+
+  </div> <!-- end main-layout -->
+</div> <!-- end desktop -->
+</body>
+</html>
